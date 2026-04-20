@@ -1,0 +1,109 @@
+import json
+import os
+
+FILE_NAME = "students.txt"
+
+def load_data():
+    if not os.path.exists(FILE_NAME):
+        return []
+    with open(FILE_NAME, "r") as file:
+        return json.load(file)
+
+def save_data(data):
+    with open(FILE_NAME, "w") as file:
+        json.dump(data, file, indent=4)
+
+# Add student
+def add_student():
+    name = input("Enter name: ")
+    roll = input("Enter roll number: ")
+    marks = input("Enter marks: ")
+
+    students = load_data()
+    students.append({"name": name, "roll": roll, "marks": marks})
+
+    save_data(students)
+    print("✅ Student added successfully!\n")
+
+# View students
+def view_students():
+    students = load_data()
+    if not students:
+        print("⚠️ No records found.\n")
+        return
+
+    print("\n📋 Student List:")
+    for s in students:
+        print(f"Name: {s['name']}, Roll: {s['roll']}, Marks: {s['marks']}")
+    print()
+
+# Search student
+def search_student():
+    roll = input("Enter roll number to search: ")
+    students = load_data()
+
+    for s in students:
+        if s['roll'] == roll:
+            print(f"🔍 Found: {s}")
+            return
+    print("❌ Student not found.\n")
+
+# Update student
+def update_student():
+    roll = input("Enter roll number to update: ")
+    students = load_data()
+
+    for s in students:
+        if s['roll'] == roll:
+            s['name'] = input("Enter new name: ")
+            s['marks'] = input("Enter new marks: ")
+            save_data(students)
+            print("✏️ Updated successfully!\n")
+            return
+
+    print("❌ Student not found.\n")
+
+# Delete student
+def delete_student():
+    roll = input("Enter roll number to delete: ")
+    students = load_data()
+
+    for s in students:
+        if s['roll'] == roll:
+            students.remove(s)
+            save_data(students)
+            print("❌ Deleted successfully!\n")
+            return
+
+    print("⚠️ Student not found.\n")
+
+# Menu
+def menu():
+    while True:
+        print("====== 🎓 Student Management System ======")
+        print("1. Add Student")
+        print("2. View Students")
+        print("3. Search Student")
+        print("4. Update Student")
+        print("5. Delete Student")
+        print("6. Exit")
+
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            add_student()
+        elif choice == "2":
+            view_students()
+        elif choice == "3":
+            search_student()
+        elif choice == "4":
+            update_student()
+        elif choice == "5":
+            delete_student()
+        elif choice == "6":
+            print("👋 Goodbye!")
+            break
+        else:
+            print("⚠️ Invalid choice\n")
+
+menu()
